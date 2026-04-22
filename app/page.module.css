@@ -1,428 +1,68 @@
 .main {
-  position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
-  color: #c8deff;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(165deg, #fff6ef, #f4f0ff);
 }
 
-/* ── Fullscreen Avatar Background ─────────────── */
-.avatarFullscreen {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.card {
+  width: min(720px, 100%);
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 16px 40px rgba(48, 32, 80, 0.12);
+  display: grid;
+  gap: 14px;
 }
 
-/* ── Floating Header ──────────────────────────── */
-.header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 2rem;
-  z-index: 10;
-  background: linear-gradient(to bottom, rgba(6, 13, 31, 0.85) 0%, transparent 100%);
-  pointer-events: none;
+.form {
+  display: grid;
+  gap: 10px;
 }
 
-.header>* {
-  pointer-events: auto;
+.form input {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d6c8ff;
 }
 
-.logo {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-}
-
-.logoText {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  background: linear-gradient(90deg, #88c0ff, #4466ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.logoSub {
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: rgba(136, 180, 255, 0.5);
-  text-transform: uppercase;
-}
-
-.headerRight {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-/* ── Status pill ──────────────────────────────── */
-.statusPill {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(160, 200, 255, 0.6);
-  padding: 0.3rem 0.75rem;
-  border: 1px solid rgba(99, 150, 255, 0.15);
-  border-radius: 9999px;
-  background: rgba(20, 40, 80, 0.5);
-  backdrop-filter: blur(8px);
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(160, 200, 255, 0.4);
-  transition: background 0.3s ease;
-}
-
-.statusPill[data-state='listening'] .statusDot {
-  background: #63e6be;
-}
-
-.statusPill[data-state='thinking'] .statusDot {
-  background: #ffd166;
-  animation: blink 0.8s ease infinite;
-}
-
-.statusPill[data-state='speaking'] .statusDot {
-  background: #66aaff;
-  animation: pulse 0.5s ease infinite alternate;
-}
-
-@keyframes blink {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.2;
-  }
-}
-
-@keyframes pulse {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.6);
-  }
-}
-
-/* ── Mode tag ─────────────────────────────────── */
-.modeTag {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.modeDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-/* ── Toggle ──────────────────────────────────── */
-.toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.toggleLabel {
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: rgba(160, 200, 255, 0.35);
-  transition: color 0.2s;
-}
-
-.toggleLabelActive {
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: #88c0ff;
-}
-
-.toggleSwitch {
-  position: relative;
-  width: 40px;
-  height: 22px;
-  border-radius: 11px;
-  background: rgba(30, 60, 120, 0.6);
-  border: 1px solid rgba(99, 150, 255, 0.25);
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.toggleThumb {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #63b3ff;
-  transition: left 0.2s ease;
-  box-shadow: 0 0 8px rgba(99, 179, 255, 0.5);
-}
-
-.toggleThumbRight {
-  left: calc(100% - 17px);
-}
-
-/* ── Stop Button ─────────────────────────────── */
-.stopBtn {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+.form button {
   border: none;
-  background: linear-gradient(135deg, #6c1a1a 0%, #3c0d0d 100%);
-  color: #ff8888;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.1s ease, box-shadow 0.15s ease;
-  box-shadow: 0 0 0 2px rgba(255, 99, 99, 0.3), 0 4px 16px rgba(0, 0, 0, 0.6);
-  animation: stopPulse 1.5s ease infinite;
-}
-
-.stopBtn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 0 0 3px rgba(255, 99, 99, 0.5), 0 0 20px rgba(255, 68, 68, 0.4);
-}
-
-@keyframes stopPulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 2px rgba(255, 99, 99, 0.3), 0 4px 16px rgba(0, 0, 0, 0.6);
-  }
-
-  50% {
-    box-shadow: 0 0 0 4px rgba(255, 99, 99, 0.2), 0 0 24px rgba(255, 68, 68, 0.3), 0 4px 16px rgba(0, 0, 0, 0.6);
-  }
-}
-
-/* ── Bottom Controls ──────────────────────────── */
-.bottomControls {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ── Transcript Drawer ────────────────────────── */
-.transcriptDrawer {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 380px;
-  max-width: 85vw;
-  height: 100%;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  background: rgba(6, 13, 31, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-left: 1px solid rgba(99, 150, 255, 0.1);
-  animation: slideIn 0.3s ease forwards;
-}
-
-@keyframes slideIn {
-  from {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-.transcriptHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(99, 150, 255, 0.1);
-  flex-shrink: 0;
-}
-
-.transcriptTitle {
-  font-size: 0.72rem;
+  border-radius: 12px;
+  background: #6f4cff;
+  color: white;
+  padding: 12px 16px;
   font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(160, 200, 255, 0.4);
-  margin: 0;
-}
-
-.closeBtn {
-  background: none;
-  border: none;
-  color: rgba(160, 200, 255, 0.4);
-  font-size: 0.9rem;
   cursor: pointer;
-  padding: 0.25rem;
-  transition: color 0.15s;
 }
 
-.closeBtn:hover {
-  color: #88c0ff;
+.form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
-.messageList {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
+.prayer {
+  margin-top: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #faf7ff;
+  border: 1px solid #e8ddff;
+  display: grid;
+  gap: 10px;
 }
 
-.messageList::-webkit-scrollbar {
-  width: 3px;
+.scripture {
+  color: #5e4c9b;
+  font-style: italic;
 }
 
-.messageList::-webkit-scrollbar-track {
-  background: transparent;
+.error {
+  color: #b2204d;
 }
 
-.messageList::-webkit-scrollbar-thumb {
-  background: rgba(99, 150, 255, 0.2);
-  border-radius: 2px;
-}
-
-.message {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  animation: fadeUp 0.3s ease forwards;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.userMessage {
-  align-items: flex-end;
-}
-
-.assistantMessage {
-  align-items: flex-start;
-}
-
-.messageModeTag {
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.messageContent {
-  margin: 0;
-  max-width: 95%;
-  padding: 0.6rem 0.9rem;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-
-.userMessage .messageContent {
-  background: rgba(30, 60, 140, 0.5);
-  border: 1px solid rgba(99, 150, 255, 0.2);
-  border-bottom-right-radius: 3px;
-  color: #c8deff;
-}
-
-.assistantMessage .messageContent {
-  background: rgba(10, 20, 50, 0.7);
-  border: 1px solid rgba(60, 100, 200, 0.15);
-  border-bottom-left-radius: 3px;
-  color: #e0eeff;
-}
-
-.errorBanner {
-  padding: 0.6rem 1rem;
-  margin: 0.5rem 1rem;
-  border-radius: 8px;
-  background: rgba(180, 40, 40, 0.15);
-  border: 1px solid rgba(255, 80, 80, 0.25);
-  color: #ff9999;
-  font-size: 0.78rem;
-  flex-shrink: 0;
-}
-
-/* ── Show Transcript Button ───────────────────── */
-.showTranscriptBtn {
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  transform: translateY(-50%);
-  z-index: 10;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(99, 150, 255, 0.2);
-  background: rgba(20, 40, 80, 0.6);
-  backdrop-filter: blur(8px);
-  color: #88c0ff;
-  font-size: 1.1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.showTranscriptBtn:hover {
-  transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 0 16px rgba(68, 136, 255, 0.3);
-}
-
-/* ── Responsive ───────────────────────────────── */
-@media (max-width: 640px) {
-  .header {
-    padding: 0.75rem 1rem;
-  }
-
-  .transcriptDrawer {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .bottomControls {
-    bottom: 1.5rem;
-  }
+.date,
+.hint {
+  color: #6d6790;
+  font-size: 0.95rem;
 }
